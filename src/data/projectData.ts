@@ -45,7 +45,7 @@ export const ASSEMBLY_MODULES: AssemblyModuleDef[] = [
     layer: 'Gameplay',
     path: 'Assets/_Project/Scripts/Gameplay/Player/Panenka.Player.asmdef',
     responsibility: 'Locomoción manual, estados del futbolista, pases, tiros, controles y barridas con Input System.',
-    references: ['Panenka.Core', 'Panenka.Animation', 'Unity.InputSystem'],
+    references: ['Panenka.Core', 'Panenka.Animation', 'Panenka.Ball', 'Unity.InputSystem'],
   },
   {
     id: 'match',
@@ -54,7 +54,7 @@ export const ASSEMBLY_MODULES: AssemblyModuleDef[] = [
     layer: 'Gameplay',
     path: 'Assets/_Project/Scripts/Gameplay/Match/Panenka.Match.asmdef',
     responsibility: 'Reglas del partido, fases, cronómetro, saques, faltas y marcador.',
-    references: ['Panenka.Core', 'Panenka.Player', 'Panenka.Ball'],
+    references: ['Panenka.Core', 'Panenka.Player', 'Panenka.Ball', 'Unity.InputSystem'],
   },
   {
     id: 'gamemodes',
@@ -90,7 +90,7 @@ export const ASSEMBLY_MODULES: AssemblyModuleDef[] = [
     layer: 'Presentación',
     path: 'Assets/_Project/Scripts/Presentation/Panenka.Presentation.asmdef',
     responsibility: 'Cámaras en primera y tercera persona, iluminación deportiva, audio e interfaz de usuario.',
-    references: ['Panenka.Core', 'Panenka.Player', 'Panenka.Ball', 'Panenka.Match', 'Panenka.Animation', 'Panenka.GameModes'],
+    references: ['Panenka.Core', 'Panenka.Player', 'Panenka.Ball', 'Panenka.Match', 'Panenka.Animation', 'Panenka.GameModes', 'Unity.InputSystem'],
   },
   {
     id: 'editor',
@@ -98,8 +98,8 @@ export const ASSEMBLY_MODULES: AssemblyModuleDef[] = [
     namespace: 'Panenka90.EditorTools',
     layer: 'Editor',
     path: 'Assets/Editor/Panenka.Editor.asmdef',
-    responsibility: 'Políticas de importación URP, auditoría de estructura y generador de SCN_AssetValidation.',
-    references: ['Panenka.Core'],
+    responsibility: 'Políticas de importación URP, auditoría de estructura y generador de SCN_AssetValidation y SCN_PSOReferenceGameplay.',
+    references: ['Panenka.Core', 'Panenka.Ball', 'Panenka.Player', 'Panenka.Match', 'Panenka.Presentation'],
   },
 ];
 

@@ -2,7 +2,11 @@
   "name": "Panenka.Editor",
   "rootNamespace": "Panenka90.EditorTools",
   "references": [
-    "Panenka.Core"
+    "Panenka.Core",
+    "Panenka.Ball",
+    "Panenka.Player",
+    "Panenka.Match",
+    "Panenka.Presentation"
   ],
   "includePlatforms": [
     "Editor"

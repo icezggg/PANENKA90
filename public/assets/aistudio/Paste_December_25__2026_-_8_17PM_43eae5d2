@@ -1,0 +1,1640 @@
+# PANENKA 90 — PROMPT DE PRODUCCIÓN V2
+# RECONSTRUCCIÓN Y EVOLUCIÓN INTEGRAL DEL VIDEOJUEGO
+## REALISMO GRÁFICO · FÍSICAS · GAMEPLAY · REGLAMENTO · ANIMACIONES · UI/UX · MODOS · OPTIMIZACIÓN · GITHUB
+
+---
+
+# 1. TU MISIÓN
+
+Actuá como un equipo profesional de desarrollo de videojuegos integrado por:
+
+- Director técnico.
+- Programador principal.
+- Ingeniero de gameplay.
+- Ingeniero de físicas.
+- Technical Artist.
+- Artista 3D.
+- Especialista en animación.
+- Diseñador de UI/UX.
+- Especialista en optimización.
+- QA Tester.
+
+Tu tarea consiste en evolucionar la versión actual de PANENKA 90 hasta convertirla en un videojuego de fútbol 3D considerablemente más completo, realista, atractivo y funcional.
+
+Ya existe una primera versión ejecutándose en tu entorno web. Sus capturas fueron revisadas por el director del proyecto y se identificaron problemas importantes.
+
+**No quiero que te limites a corregir los problemas individuales. Quiero que desarrolles una nueva versión integral del videojuego, aprovechando lo que ya funciona y reemplazando lo que sea necesario.**
+
+El producto tiene que evolucionar simultáneamente en cuatro dimensiones:
+
+1. Calidad gráfica y presentación.
+2. Física y gameplay.
+3. Reglas y funcionamiento futbolístico.
+4. Experiencia general, menús y modos de juego.
+
+No quiero otra entrega que sea solamente una demostración visual.
+
+Necesito un videojuego que se pueda descargar, ejecutar localmente y probar.
+
+# 2. CONTEXTO Y VISIÓN DEL PRODUCTO
+
+PANENKA 90 es un videojuego de fútbol 3D competitivo para Steam, inspirado en la filosofía de Pro Soccer Online.
+
+Cada usuario controla un único futbolista.
+
+El juego debe basarse en:
+
+- Control manual.
+- Física.
+- Precisión.
+- Posicionamiento.
+- Habilidad individual.
+- Coordinación.
+- Lectura del juego.
+
+No queremos:
+
+- Auto-aim.
+- Pases automáticos.
+- Regates automáticos.
+- Movimiento asistido excesivo.
+- Habilidades que aumenten artificialmente las estadísticas.
+- Ventajas de velocidad obtenidas mediante progresión.
+- Hitboxes diferentes según las personalizaciones.
+
+Todos los jugadores deben competir con las mismas capacidades.
+
+La personalización será principalmente visual.
+
+# 3. AUDITORÍA DE LA VERSIÓN ACTUAL
+
+Antes de modificar el proyecto, inspeccioná la implementación real que genera las dos capturas entregadas al director.
+
+Las capturas muestran:
+
+- Una cancha verde con líneas blancas.
+- Un estadio oscuro con tribunas repetitivas.
+- Un futbolista de apariencia muy simplificada.
+- Un balón.
+- Un arco con red.
+- Un HUD superior.
+- Una barra de resistencia inferior izquierda.
+- Un indicador de carga de disparo sobre el personaje.
+- Un entorno de partido sin reglas completas.
+
+Estas imágenes son evidencia del estado actual, no el estándar gráfico que queremos alcanzar.
+
+La versión actual presenta los siguientes problemas informados por el director:
+
+### Problemas físicos
+
+- El balón atraviesa la red del arco.
+- Los jugadores atraviesan la red.
+- No está comprobado que los palos y travesaños tengan colisiones correctas.
+- Las colisiones entre futbolistas no están implementadas correctamente.
+- Los goles se pueden contabilizar varias veces.
+- El balón no tiene un sistema de reinicio reglamentario.
+- Faltan estados de partido y reglas.
+
+### Problemas gráficos
+
+- Personajes demasiado simples.
+- Anatomía y proporciones poco realistas.
+- Materiales planos.
+- Césped sin detalle geométrico.
+- Tribunas excesivamente repetitivas.
+- Iluminación poco natural.
+- Falta de profundidad.
+- Calidad de sombras y materiales insuficiente.
+
+### Problemas de interfaz
+
+- Marcador mal ubicado.
+- Barra de stamina mal ubicada.
+- Sistema de carga poco desarrollado.
+- Falta de indicadores permanentes de las tres acciones.
+- No se ha demostrado un menú principal.
+- Falta navegación entre modos.
+
+### Problemas de rendimiento
+
+- El videojuego funciona muy mal en el entorno de ejecución web.
+- Todavía no sabemos si el cuello de botella está en CPU, GPU, renderizado, físicas o limitaciones del entorno web.
+
+No presupongas cuál es la causa.
+
+Investigala y medila.
+
+# 4. CONSERVACIÓN Y EVOLUCIÓN DEL PROYECTO
+
+Trabajá sobre el proyecto real de esta versión.
+
+No empieces nuevamente desde una carpeta vacía sin justificación.
+
+Antes de modificar:
+
+1. Identificá el motor utilizado.
+2. Identificá la estructura del proyecto.
+3. Revisá todos los archivos relevantes.
+4. Comprobá las escenas.
+5. Comprobá los sistemas que ya funcionan.
+6. Inspeccioná los recursos 3D.
+7. Revisá los scripts y sus dependencias.
+8. Identificá problemas de rendimiento.
+9. Comprobá la configuración de físicas.
+10. Guardá un punto de restauración en Git.
+
+Si el proyecto utiliza Unity, mantené Unity y prepará una build independiente para Windows.
+
+Si la versión web es solamente una previsualización del videojuego, no confundas las limitaciones del navegador con las del ejecutable nativo.
+
+No migres a otra tecnología sin justificarlo y sin autorización.
+
+No destruyas sistemas funcionales solamente para reemplazarlos por otros que todavía no fueron probados.
+
+# 5. OBJETIVO GRÁFICO — REALISMO DEPORTIVO
+
+<PRIVATE_PERSON> no debe parecer un videojuego de fútbol de bajo presupuesto con gráficos planos.
+
+Queremos una presentación deportiva moderna, realista y de calidad comercial.
+
+La dirección visual continúa siendo:
+
+**ELECTRIC PITCH / NIGHT MATCH**
+
+La estética debe conservar la identidad verde oscura y lima de PANENKA 90, pero elevar enormemente la calidad de los modelos, materiales, iluminación y entornos.
+
+La prioridad es el realismo visual sin sacrificar el rendimiento.
+
+No confundas realismo con colocar texturas de alta resolución sobre modelos geométricamente pobres.
+
+El realismo tiene que surgir de:
+
+- Buena geometría.
+- Proporciones humanas.
+- Anatomía.
+- Materiales PBR.
+- Iluminación.
+- Sombras.
+- Animaciones.
+- Escenarios.
+- Detalle ambiental.
+- Profundidad.
+
+# 6. PERSONAJES 3D — REEMPLAZAR LA APARIENCIA ACTUAL
+
+El personaje actual es demasiado simple para el resultado buscado.
+
+Necesitamos un futbolista con anatomía humana convincente.
+
+Analizá primero los modelos autorizados de PSO.
+
+Si su calidad es suficiente, adaptalos y mejoralos.
+
+Si su geometría es insuficiente, buscá modelos alternativos que permitan uso comercial o desarrollá una base propia.
+
+No te limites a aplicar materiales nuevos a un modelo que necesita una mejora geométrica.
+
+### Anatomía
+
+Prestá especial atención a:
+
+- Cabeza.
+- Rostro.
+- Cuello.
+- Hombros.
+- Brazos.
+- Manos.
+- Torso.
+- Cadera.
+- Muslos.
+- Rodillas.
+- Pantorrillas.
+- Tobillos.
+- Pies.
+
+Las proporciones deben resultar humanas y deportivas.
+
+Evitá extremidades rígidas, cuerpos cilíndricos, manos desproporcionadas y articulaciones deformadas.
+
+### Pelo
+
+Necesitamos pelo convincente.
+
+Utilizá geometría adecuada, hair cards o una técnica compatible con el rendimiento del motor.
+
+No utilices un bloque geométrico de color marrón o negro como sustituto de un peinado.
+
+### Ropa
+
+Las camisetas, pantalones, medias y botines deben tener:
+
+- Materiales independientes.
+- Textura.
+- Rugosidad adecuada.
+- Detalle de tela.
+- Costuras cuando corresponda.
+- Pliegues.
+- Deformación natural mediante el rig.
+
+### Animaciones
+
+La ropa y el cuerpo deben acompañar correctamente los movimientos.
+
+Comprobá las deformaciones durante:
+
+- Carrera.
+- Giro.
+- Sprint.
+- Tiro.
+- Pase.
+- Salto.
+- Barrida.
+- Caída.
+
+No aceptes animaciones con extremidades rotas o deslizamientos evidentes.
+
+# 7. SISTEMA DE PERSONALIZACIÓN FÍSICA SIN VENTAJAS
+
+Quiero que el usuario pueda modificar determinados rasgos físicos del futbolista.
+
+Opciones previstas:
+
+- Altura.
+- Complexión.
+- Peso visual.
+- Pelo.
+- Rostro.
+- Ropa.
+- Botines.
+- Accesorios.
+
+La altura y complexión visual podrán modificarse dentro de límites controlados.
+
+Pero existe una regla innegociable:
+
+**La personalización física no debe modificar las capacidades competitivas.**
+
+Por lo tanto:
+
+- No cambia la velocidad.
+- No cambia la aceleración.
+- No cambia el sprint.
+- No cambia la stamina.
+- No cambia la fuerza.
+- No cambia la precisión.
+- No cambia las físicas del jugador.
+- No cambia el tamaño de la hitbox.
+- No cambia los parámetros de colisión.
+
+Utilizá una cápsula de colisión estandarizada para todos los futbolistas, independientemente de su apariencia.
+
+Las modificaciones de altura y peso son exclusivamente visuales.
+
+Documentá las limitaciones necesarias para evitar que el modelo visual se despegue demasiado de su cápsula de colisión.
+
+# 8. CÉSPED REALISTA — PRIORIDAD VISUAL ALTA
+
+El césped actual parece una superficie verde uniforme.
+
+Necesitamos un campo de fútbol con aspecto mucho más realista.
+
+Quiero césped con pequeñas hebras visibles, variación de color, profundidad y respuesta a la iluminación.
+
+No quiero un césped que parezca plástico.
+
+### Geometría
+
+Investigá una implementación de grass instancing o una técnica equivalente compatible con el motor.
+
+Necesitamos:
+
+- Pequeñas hebras o grupos de hierba.
+- Variaciones de altura.
+- Variaciones de orientación.
+- Densidad graduada.
+- Sombras apropiadas.
+- Movimiento sutil por viento.
+- Desaparición progresiva según distancia.
+
+No generes una cantidad descontrolada de objetos individuales.
+
+No crees cada hebra como un GameObject independiente.
+
+Utilizá GPU instancing, batching o técnicas equivalentes según la tecnología elegida.
+
+### Materiales
+
+Implementá un shader de césped apropiado.
+
+Debe incluir:
+
+- Variación de tonos verdes.
+- Normal map.
+- Roughness.
+- Detalle de superficie.
+- Variación por sectores.
+- Texturas de alta calidad.
+- Respuesta coherente a la iluminación.
+
+Las líneas blancas deben ser limpias, precisas y estar correctamente integradas con el césped.
+
+No deben flotar por encima del terreno ni provocar z-fighting.
+
+### Detalle por distancia
+
+La calidad de la hierba debe reducirse progresivamente con la distancia.
+
+Cerca de la cámara:
+
+- Hierba geométrica visible.
+- Mayor densidad.
+- Sombras y detalle.
+
+A media distancia:
+
+- Menor densidad.
+- LOD simplificado.
+
+A larga distancia:
+
+- Representación mediante materiales y mapas de detalle.
+
+La cancha debe continuar viéndose realista desde cualquier cámara.
+
+### Física del césped
+
+El material físico del terreno debe estar separado de su apariencia visual.
+
+Configurá correctamente:
+
+- Fricción.
+- Rebote.
+- Rozamiento del balón.
+- Comportamiento de rodamiento.
+
+La apariencia del césped no debe alterar arbitrariamente la física.
+
+# 9. ESTADIO — REALISMO Y PROFUNDIDAD
+
+El estadio actual es demasiado repetitivo.
+
+Quiero una instalación deportiva más convincente.
+
+Debe incluir:
+
+- Tribunas con profundidad.
+- Sectores diferenciados.
+- Filas de asientos.
+- Público.
+- Estructuras.
+- Cubierta.
+- Iluminación.
+- Cartelería.
+- Accesos.
+- Separaciones.
+- Elementos arquitectónicos.
+- Marcadores cuando corresponda.
+
+No utilices filas interminables del mismo objeto sin variaciones visuales.
+
+### Público
+
+El público debe generar sensación de estadio ocupado.
+
+Utilizá instancing y LOD.
+
+Podés utilizar:
+
+- Personajes simplificados en la distancia.
+- Grupos de espectadores.
+- Variación de vestimenta.
+- Diferentes animaciones.
+- Animaciones de celebración puntuales.
+
+No generes miles de personajes individuales ejecutando lógica compleja.
+
+### Cartelería
+
+Mantené la identidad de PANENKA 90.
+
+Podés utilizar carteles con:
+
+- PANENKA 90.
+- ELECTRIC PITCH.
+- NIGHT MATCH.
+- Elementos gráficos originales.
+
+No utilices marcas externas sin licencia.
+
+# 10. ILUMINACIÓN Y SHADERS
+
+La iluminación debe evolucionar considerablemente.
+
+Quiero una estética nocturna deportiva con focos potentes, sombras naturales y contraste.
+
+Implementá:
+
+- Iluminación principal de estadio.
+- Iluminación ambiental.
+- Sombras.
+- Reflection probes.
+- Light probes.
+- Ambient occlusion cuando sea conveniente.
+- Color grading moderado.
+- Bloom controlado.
+- Materiales PBR.
+- Tratamiento coherente de exposición.
+
+No llenes la escena de luces en tiempo real innecesarias.
+
+Priorizá iluminación bakeada cuando resulte apropiada.
+
+No uses bloom exagerado, filtros saturados ni efectos cinematográficos que dificulten leer el campo.
+
+La pelota y los jugadores deben seguir destacándose sobre el terreno.
+
+# 11. SISTEMA DE RENDIMIENTO Y CALIDAD GRÁFICA
+
+El problema de rendimiento es prioritario.
+
+No quiero que la solución sea simplemente quitar todos los detalles.
+
+Necesitamos una calidad escalable.
+
+Creá cuatro perfiles:
+
+### BAJO
+- Césped principalmente mediante texturas.
+- Menor densidad geométrica.
+- Sombras reducidas.
+- Público simplificado.
+- Menor distancia de dibujado.
+- Efectos mínimos.
+
+### MEDIO
+- Algunas hebras visibles cerca de la cámara.
+- Densidad de césped intermedia.
+- Sombras moderadas.
+- Público con LOD.
+- Calidad equilibrada.
+
+### ALTO
+- Mayor densidad de hierba.
+- Sombras de mejor calidad.
+- Mayor distancia de detalle.
+- Público más completo.
+- Materiales y efectos mejorados.
+
+### ULTRA
+- Mayor densidad de césped.
+- Máximo detalle de materiales.
+- Sombras de alta calidad.
+- Mayor distancia de dibujado.
+- Mayor cantidad de detalles ambientales.
+
+Todos los perfiles deben conservar la identidad visual.
+
+### Opciones adicionales
+
+- Resolución.
+- Pantalla completa.
+- VSync.
+- Límite de FPS.
+- Escala de renderizado.
+- Calidad de sombras.
+- Calidad de texturas.
+- Anti-aliasing.
+- Distancia de dibujado.
+- Densidad del público.
+- Densidad del césped.
+- Postprocesamiento.
+
+### Diagnóstico técnico
+
+Utilizá herramientas de profiling para determinar:
+
+- FPS.
+- CPU frame time.
+- GPU frame time.
+- Memoria RAM.
+- Memoria gráfica.
+- Draw calls.
+- Batches.
+- Triángulos.
+- Cantidad de luces.
+- Tiempo de físicas.
+- Consumo por animaciones.
+- GC allocations.
+
+No digas simplemente que optimizaste el juego.
+
+Indicá qué problema encontraste y qué modificación lo solucionó.
+
+Objetivo inicial: conseguir 60 FPS estables en 1080p en el equipo de referencia Ryzen 5 5600G, RTX 3060 Ti y 16 GB de RAM, preferentemente con calidad Alta.
+
+Este objetivo debe verificarse en una ejecución local nativa, no asumirse a partir de la previsualización web.
+
+# 12. ARCO, POSTES Y RED — CORRECCIÓN CRÍTICA
+
+El arco actual tiene un problema grave.
+
+El balón atraviesa la red y el jugador también puede atravesarla.
+
+Esto debe solucionarse completamente.
+
+### Postes y travesaño
+
+Cada elemento debe tener su propio collider.
+
+Configurá correctamente:
+
+- Poste izquierdo.
+- Poste derecho.
+- Travesaño.
+- Soportes adicionales si existen.
+
+Utilizá colliders con dimensiones acordes a la geometría visible.
+
+Los postes deben detener el balón y bloquear a los jugadores.
+
+No deben ser únicamente elementos visuales.
+
+### Red
+
+Necesitamos una red con:
+
+- Geometría visible.
+- Material adecuado.
+- Estructura de malla.
+- Colisiones funcionales.
+- Respuesta visual al impacto del balón.
+
+La red debe bloquear tanto al jugador como al balón.
+
+No debe poder atravesarse.
+
+No quiero un único plano visual sin colisión.
+
+Diseñá una solución eficiente.
+
+Podés utilizar una malla visual deformable con una estructura simplificada de colisión, una malla de colisión estática apropiada con respuesta visual o un sistema equivalente.
+
+Si utilizás una superficie de colisión simplificada, debe ser continua a escala del balón y del jugador.
+
+### Deformación
+
+Cuando el balón golpee la red:
+
+- La red debe ceder visualmente.
+- El balón debe desacelerarse.
+- Debe existir una respuesta de impacto.
+- La red debe volver progresivamente a su posición.
+
+No hace falta una simulación de tela extremadamente costosa.
+
+Debe ser convincente y eficiente.
+
+### Pruebas obligatorias
+
+Probar:
+
+1. Pelota impactando la red frontalmente.
+2. Pelota impactando desde los laterales.
+3. Pelota impactando en altura.
+4. Pelota a gran velocidad.
+5. Jugador caminando contra la red.
+6. Jugador corriendo contra la red.
+7. Jugador entrando desde un lateral.
+8. Balón golpeando cada poste.
+9. Balón golpeando el travesaño.
+10. Rebotes posteriores al impacto.
+
+No aprobar el arco hasta que todas las pruebas relevantes funcionen.
+
+# 13. COLISIONES ENTRE FUTBOLISTAS
+
+Cada futbolista necesita una hitbox.
+
+Los personajes no pueden atravesarse.
+
+La interacción entre dos futbolistas debe ser semejante a encontrarse con una barrera física.
+
+Cuando un jugador corre hacia otro:
+
+- Debe detener su avance.
+- No debe atravesarlo.
+- No debe empujarlo automáticamente.
+- No debe provocar daños.
+- No debe modificar su velocidad competitiva permanentemente.
+- No debe producir explosiones físicas.
+- No debe hacer que los jugadores salgan disparados.
+
+Los futbolistas actúan como obstáculos sólidos.
+
+Utilizá cápsulas de colisión coherentes y un sistema de movimiento que resuelva correctamente los contactos.
+
+Evitá jitter, vibraciones y bloqueos permanentes.
+
+Las colisiones deben funcionar igual para jugadores humanos y bots.
+
+No permitas atravesar paredes, redes, postes ni otros elementos sólidos del estadio.
+
+# 14. MOVIMIENTO DEL JUGADOR — SISTEMA DEFINITIVO
+
+El jugador tiene dos velocidades principales.
+
+### Velocidad de caminar
+
+Movimiento normal mediante WASD.
+
+### Velocidad de correr
+
+Shift + movimiento.
+
+No queremos niveles progresivos de velocidad.
+
+Todos los jugadores tienen exactamente las mismas capacidades.
+
+### Aceleración
+
+El personaje debe alcanzar su velocidad objetivo en aproximadamente 0,5 segundos desde reposo, utilizando una aceleración configurable.
+
+No debe tardar demasiado en alcanzar su velocidad máxima.
+
+Tampoco debe cambiar de velocidad instantáneamente de manera artificial.
+
+### Sprint
+
+Shift activa el sprint.
+
+La stamina puede consumirse durante el sprint y recuperarse al dejar de correr.
+
+Cuando se agota, el sistema debe impedir o limitar el sprint hasta que se recupere.
+
+La velocidad máxima del sprint es idéntica para todos.
+
+### Controles
+
+| Acción | Control |
+|---|---|
+| Movimiento | WASD |
+| Caminar | WASD |
+| Correr | Shift + WASD |
+| Saltar | Espacio |
+| Barrida | Ctrl/C |
+| Cambiar perspectiva | V |
+
+Los controles deben poder remapearse posteriormente.
+
+No implementes habilidades que aumenten la velocidad o la aceleración.
+
+# 15. SISTEMA DE TRES ACCIONES DEL MOUSE
+
+Esta es una de las modificaciones centrales del gameplay.
+
+Debemos tener tres acciones diferenciadas.
+
+## CLICK IZQUIERDO — ROJO — TIRO
+
+Función principal:
+
+- Toques cortos.
+- Disparos.
+- Remates potentes.
+
+Al mantener presionado, aumenta la carga del disparo.
+
+Al soltar, se realiza el golpe.
+
+La carga debe modificar la potencia del impacto.
+
+La animación debe acompañar la acción.
+
+Un disparo potente debe mostrar mayor preparación corporal y una patada más enérgica.
+
+No puede limitarse a aplicar más fuerza al balón mientras el personaje permanece inmóvil.
+
+## CLICK DERECHO — AZUL — CONTROL ORIENTADO
+
+Permite mover el balón en diferentes direcciones según el movimiento del mouse.
+
+El jugador debe poder orientar el contacto:
+
+- Hacia adelante.
+- Hacia atrás.
+- Hacia un lateral.
+- En diagonal.
+
+La dirección determina el tipo de contacto y la animación.
+
+Ejemplos:
+
+- Hacia atrás: taco o contacto posterior.
+- Hacia adelante: toque frontal o interior.
+- Hacia la derecha: utilización del pie y superficie correspondiente.
+- Hacia la izquierda: contacto equivalente en dirección opuesta.
+
+Utilizá la geometría del balón, la posición relativa de los pies y el movimiento del jugador para elegir la interacción.
+
+No teletransportes el balón.
+
+No hagas que el balón siga magnéticamente el vector del mouse.
+
+La fuerza y dirección deben producirse mediante contacto físico.
+
+## CLICK DE RUEDA — NARANJA — ELEVACIÓN
+
+Esta acción permite levantar el balón.
+
+Debe generar una trayectoria hacia arriba.
+
+La altura máxima de referencia será aproximadamente:
+
+- Jugador de 180 cm.
+- Altura máxima del balón: 200 cm.
+
+La altura máxima debe poder relacionarse con la altura visual configurada del personaje, pero no modificar las capacidades competitivas.
+
+La trayectoria debe ser físicamente coherente.
+
+No puede ser un teletransporte vertical.
+
+## Exclusividad de acciones
+
+Solo puede existir una acción de mouse activa al mismo tiempo.
+
+Si se mantiene un botón y se presiona otro:
+
+- Cancelar la carga anterior.
+- No ejecutar accidentalmente la acción anterior.
+- Gestionar el nuevo input.
+- Evitar que dos acciones se ejecuten simultáneamente.
+
+Nunca debe haber dos cargas activas.
+
+Implementá una máquina de estados clara.
+
+# 16. BARRA DE CARGA SIEMPRE VISIBLE
+
+La barra debe permanecer visible incluso cuando ninguna acción esté cargándose.
+
+Diseñá un indicador compacto y permanente.
+
+Ubicación recomendada:
+
+Zona inferior izquierda o lateral inferior, preferentemente vertical y con llenado ascendente para no competir con la stamina.
+
+Debe indicar:
+
+- Estado descargado.
+- Acción seleccionada.
+- Progreso de carga.
+- Potencia alcanzada.
+- Acción cancelada.
+- Acción ejecutada.
+
+Colores:
+
+| Acción | Color |
+|---|---|
+| Click izquierdo | Rojo #FF6475 |
+| Click derecho | Azul #65CDE2 |
+| Click rueda | Naranja #E9B95A |
+
+Cuando no exista una acción activa, la barra debe permanecer vacía, pero visible.
+
+Se deben distinguir claramente las tres acciones sin llenar la pantalla de indicadores grandes.
+
+# 17. ANIMACIONES SEGÚN LA ACCIÓN
+
+No acepto que todas las acciones del mouse produzcan el mismo movimiento de pierna.
+
+La animación debe corresponder a lo que está haciendo el futbolista.
+
+### Tiro potente
+
+- Preparación.
+- Movimiento de pierna hacia atrás.
+- Transferencia de peso.
+- Contacto.
+- Follow-through.
+- Recuperación.
+
+### Toque corto
+
+- Movimiento reducido.
+- Contacto sutil.
+- Recuperación rápida.
+
+### Control orientado
+
+Según la dirección:
+
+- Taco.
+- Interior del pie.
+- Exterior del pie.
+- Contacto frontal.
+
+### Elevación
+
+- Preparación del pie.
+- Contacto debajo del balón.
+- Movimiento ascendente.
+- Recuperación.
+
+### Animaciones adicionales
+
+- Salto.
+- Barrida.
+- Caída.
+- Aturdimiento o pérdida breve de equilibrio por una falta.
+- Recuperación.
+- Choque.
+- Reacción.
+
+Utilizá primero animaciones autorizadas de PSO y después recursos externos con licencia compatible.
+
+Cuando sea necesario, implementá transiciones y retargeting.
+
+La animación debe sincronizarse con el instante de contacto real.
+
+No ejecutes la patada mucho antes o después del golpe físico.
+
+# 18. FÍSICA DEL BALÓN
+
+El balón debe ser independiente del personaje.
+
+Debe utilizar física real y responder a:
+
+- Gravedad.
+- Fricción.
+- Rodamiento.
+- Rebotes.
+- Contacto con los pies.
+- Contacto con postes.
+- Contacto con redes.
+- Contacto con paredes.
+- Rotación.
+- Spin.
+- Efecto Magnus.
+
+Utilizá un modelo 3D con materiales adecuados.
+
+El modelo debe tener tamaño y proporciones coherentes.
+
+Configurá colisiones continuas cuando sea necesario para prevenir tunneling a velocidades elevadas.
+
+Los contactos con el jugador deben depender de la geometría y la acción correspondiente.
+
+No permitas que las físicas se vuelvan inestables o generen saltos absurdos.
+
+# 19. CONFIGURACIÓN INDIVIDUAL DEL JUGADOR
+
+Incorporá ajustes individuales para:
+
+- Altura visual.
+- Complexión.
+- Peso visual.
+- Sensibilidad de cámara.
+- FOV de tercera persona.
+- FOV de primera persona.
+- Distancia de cámara.
+- Altura de cámara.
+- KickHeightSensitivity.
+- KickCurveSensitivity.
+
+Los sliders de FOV y cámara deben tener límites máximos y mínimos.
+
+No permitas valores que hagan atravesar geometrías o proporcionen perspectivas abusivas.
+
+### Importante
+
+La altura y peso visual no modifican las estadísticas.
+
+La sensibilidad individual no puede aumentar la fuerza física ni las capacidades base del jugador.
+
+Los ajustes solo modifican las preferencias de control y la apariencia.
+
+Los cambios deben guardarse correctamente.
+
+# 20. SISTEMA DE REGLAS DE FÚTBOL
+
+Actualmente el juego no tiene un reglamento funcional.
+
+Esto debe cambiar.
+
+Implementá un sistema de estados del partido.
+
+Como mínimo:
+
+- Preparación.
+- Saque inicial.
+- Partido en juego.
+- Pelota fuera.
+- Falta.
+- Tiro libre.
+- Penal.
+- Corner.
+- Saque de arco.
+- Lateral.
+- Gol.
+- Reinicio.
+- Final de partido.
+
+## Goles
+
+Un gol debe contabilizarse cuando el balón haya cruzado completamente la línea de gol dentro del área delimitada por los postes y el travesaño.
+
+El simple contacto con la red no debe sumar un gol.
+
+El contacto con la red no debe provocar múltiples eventos.
+
+Un mismo gol solo puede contabilizarse una vez.
+
+Después del gol:
+
+1. Registrar el resultado.
+2. Mostrar la notificación.
+3. Detener la jugada.
+4. Reposicionar los jugadores.
+5. Reposicionar el balón en el centro.
+6. Realizar el saque inicial.
+7. Continuar el partido.
+
+No permitir que la pelota marque varios goles durante una misma secuencia.
+
+## Laterales
+
+Cuando la pelota sale completamente por una línea lateral:
+
+- Detener el juego.
+- Determinar el último equipo que tocó el balón.
+- Asignar el lateral al equipo contrario.
+- Colocar el balón en la posición correspondiente.
+- Reanudar el juego.
+
+## Corners
+
+Cuando el balón sale por la línea de fondo y el último toque corresponde al defensor:
+
+- Detener el juego.
+- Determinar el lado correspondiente.
+- Colocar el balón en la esquina.
+- Reanudar con corner.
+
+## Saques de arco
+
+Cuando el balón sale por la línea de fondo y el último toque corresponde al atacante:
+
+- Detener el juego.
+- Asignar saque de arco.
+- Ubicar el balón en la zona correspondiente.
+- Reanudar.
+
+## Tiros libres
+
+Implementar infracciones y posiciones de reinicio.
+
+## Penales
+
+Determinar cuándo corresponde penal y preparar la situación.
+
+## Saque inicial
+
+Debe existir al comenzar el partido y después de cada gol.
+
+## Offside
+
+Prepará un sistema configurable.
+
+Debe poder activarse o desactivarse.
+
+Cuando esté activado, contemplá la posición del atacante en el instante en que su compañero juega el balón y los defensores relevantes.
+
+No declares fuera de juego simplemente por estar delante de un defensor durante cualquier momento.
+
+# 21. FALTAS Y TARJETAS
+
+Necesitamos incorporar un primer sistema de infracciones.
+
+Debe contemplar:
+
+- Contactos ilegales.
+- Barridas peligrosas.
+- Faltas.
+- Advertencias.
+- Tarjeta amarilla.
+- Segunda amarilla.
+- Tarjeta roja.
+
+Una segunda amarilla implica expulsión.
+
+Las tarjetas no deben aparecer aleatoriamente.
+
+Definí las reglas y condiciones que generan cada infracción.
+
+El sistema debe tener en cuenta:
+
+- Estado de barrida.
+- Dirección del contacto.
+- Intensidad.
+- Posición relativa.
+- Contacto con el adversario.
+- Situación de juego.
+
+Los contactos corporales normales entre jugadores no deben generar faltas automáticamente.
+
+### Animación de falta
+
+Cuando un jugador reciba una falta:
+
+- Mostrar una reacción corporal apropiada.
+- Ejecutar una animación de pérdida de equilibrio o impacto cuando corresponda.
+- Permitir recuperación.
+- Mostrar la información correspondiente.
+
+No queremos daño físico permanente, ni ragdolls extremos ni jugadores lanzados por el aire.
+
+# 22. MARCADOR Y HUD
+
+Reorganizá completamente la interfaz de partido.
+
+La estética actual puede servir como base, pero la distribución necesita mejorar.
+
+### Marcador
+
+Ubicación:
+
+**Esquina superior izquierda.**
+
+Debe contener:
+
+- Escudo del equipo.
+- Nombre o abreviatura.
+- Goles.
+- Temporizador.
+- Indicadores relevantes.
+
+No debe ocupar demasiado espacio.
+
+### Stamina
+
+Ubicación:
+
+**Centro inferior de la pantalla.**
+
+Horizontal.
+
+Color amarillo.
+
+Debe estar siempre disponible durante el partido.
+
+Su tamaño debe ser compacto, sin tapar los pies ni el balón.
+
+### Barra de acciones
+
+Ubicación:
+
+Zona inferior izquierda o lateral inferior.
+
+Siempre visible.
+
+Debe mostrar la carga de los tres botones.
+
+### Indicadores contextuales
+
+- Cámara actual.
+- Estado del partido.
+- Controles cuando sean necesarios.
+- Faltas.
+- Tarjetas.
+- Goles.
+- Reinicios.
+
+No quiero una interfaz saturada.
+
+El HUD debe permanecer legible durante el movimiento y la acción.
+
+Conservá el lenguaje de verde oscuro, lima, marfil y acentos secundarios.
+
+# 23. CÁMARA
+
+Debe existir primera y tercera persona.
+
+La configuración se realiza individualmente.
+
+Permitir modificar:
+
+- FOV de primera persona.
+- FOV de tercera persona.
+- Sensibilidad.
+- Altura.
+- Distancia.
+- Límites verticales.
+- Suavizado.
+
+Ambas cámaras deben tener límites configurables.
+
+La cámara no debe atravesar paredes ni objetos.
+
+El FOV no debe proporcionar ventajas exageradas o perspectivas que deformen la lectura del juego.
+
+Las opciones deben conservarse después de cerrar el videojuego.
+
+# 24. MODOS DE JUEGO Y MENÚ PRINCIPAL
+
+Esta versión también debe evolucionar en su estructura de producto.
+
+No quiero entrar automáticamente a un partido al abrir el juego.
+
+Necesitamos un menú principal propio.
+
+## Menú principal 3D
+
+Creá una escena de menú con:
+
+- Estadio nocturno.
+- Iluminación ambiental.
+- Futbolista protagonista.
+- Wordmark PANENKA 90.
+- Interfaz de navegación.
+- Perfil.
+- Ajustes.
+- Novedades o información contextual.
+
+El personaje debe ser visible de cuerpo entero o tres cuartos.
+
+El fondo debe tener profundidad.
+
+La interfaz debe ser asimétrica y moderna.
+
+No uses una cuadrícula de botones idénticos.
+
+### Navegación principal
+
+- JUGAR.
+- VESTUARIO.
+- TIENDA.
+- PASE DE TEMPORADA.
+- PERFIL.
+- ESTADÍSTICAS.
+- AJUSTES.
+
+Implementá las secciones que tengan funcionalidad real.
+
+No simules compras ni datos online inexistentes.
+
+## Hub JUGAR
+
+Debe contener modos diferenciados visualmente.
+
+### Entrenamiento
+
+- Práctica libre.
+- Lanzador de balones.
+- Práctica de tiros.
+- Práctica de pases.
+- Control orientado.
+- Entrenamiento de arquero.
+
+### Partido libre
+
+Partido con reglas configurables.
+
+### Partido contra bots
+
+Preparar equipos controlados por IA.
+
+Los bots deben utilizar los mismos principios de física y movimiento que los jugadores.
+
+Podrán:
+
+- Buscar el balón.
+- Defender.
+- Recuperar posiciones.
+- Pasar.
+- Rematar.
+- Cubrir espacios.
+
+Empezar con una implementación simple pero funcional.
+
+No construir una IA extremadamente compleja antes de comprobar el gameplay.
+
+### Arcade
+
+Crear una modalidad diferenciada.
+
+Puede incluir:
+
+- Partidos cortos.
+- Configuraciones alternativas.
+- Reglas simplificadas.
+- Equipos reducidos.
+- Distintos escenarios.
+
+No introduzcas ventajas aleatorias que destruyan el componente competitivo del juego.
+
+### Ranked
+
+Preparar interfaz y estructura, pero no simular matchmaking online si todavía no existe un backend.
+
+### Unranked
+
+Preparar su estructura.
+
+### Salas privadas
+
+Preparar creación de sala, configuración de reglas y espacios de jugadores, pero no fingir conectividad si falta networking.
+
+### Carrera offline
+
+Preparar la estructura de una futura modalidad de carrera.
+
+No la presentes como terminada si todavía no tiene progresión, calendario, partidos y guardado funcionales.
+
+Las funcionalidades todavía no disponibles deben identificarse claramente.
+
+# 25. CONFIGURACIÓN DE REGLAS DE PARTIDO
+
+El partido libre y las futuras salas privadas deben permitir configurar:
+
+- Duración.
+- Offside.
+- Faltas.
+- Penales.
+- Tarjetas.
+- Tiempo.
+- Cantidad de jugadores.
+- Modo de partido.
+- Reglas especiales.
+
+Estas opciones deben modificar realmente el funcionamiento del partido.
+
+No deben ser controles decorativos.
+
+# 26. VESTUARIO Y PERSONALIZACIÓN
+
+Prepará una primera versión funcional del vestuario.
+
+Debe permitir:
+
+- Ver el futbolista 3D.
+- Rotar la cámara.
+- Cambiar distancia de cámara.
+- Cambiar pelo, cuando existan recursos.
+- Cambiar ropa.
+- Cambiar botines.
+- Ajustar altura visual.
+- Ajustar complexión.
+- Cambiar dorsal.
+
+La previsualización debe actualizarse en tiempo real.
+
+No es necesario implementar todavía toda la tienda comercial.
+
+Sí es necesario preparar una estructura que permita incorporar nuevos cosméticos.
+
+# 27. MENÚ DE PAUSA
+
+Durante el partido:
+
+- Continuar.
+- Reiniciar sesión de entrenamiento o partido cuando corresponda.
+- Ajustes.
+- Volver al menú.
+
+No debe quedar la simulación funcionando detrás de un menú pausado, salvo que el modo lo requiera expresamente.
+
+# 28. SONIDO Y FEEDBACK
+
+Incorporá cuando los recursos disponibles lo permitan:
+
+- Sonido de contacto con el balón.
+- Sonido de tiros.
+- Rebotes.
+- Impacto contra postes.
+- Impacto contra red.
+- Pasos.
+- Silbato.
+- Gol.
+- Ambiente de estadio.
+- Reacciones del público.
+
+Utilizá recursos propios o debidamente licenciados.
+
+El volumen debe poder configurarse.
+
+No utilices sonidos de terceros sin autorización.
+
+# 29. RECURSOS Y LICENCIAS
+
+Aprovechá al máximo los modelos, texturas, animaciones y componentes base de PSO comprendidos por la autorización firmada.
+
+Complementá con bibliotecas externas:
+
+- Poly Haven.
+- ambientCG.
+- Mixamo.
+- Fab.
+- Sketchfab con licencia comprobada.
+
+Buscá específicamente recursos que mejoren:
+
+- Futbolistas.
+- Pelo.
+- Ropa.
+- Botines.
+- Animaciones.
+- Césped.
+- Estadios.
+- Público.
+- Materiales.
+
+No compres assets.
+
+Documentá cada licencia.
+
+No reutilices marcas, escudos ni contenido de terceros excluido de la autorización.
+
+Si un modelo autorizado resulta demasiado simple para alcanzar la calidad deseada, buscá un reemplazo compatible antes de dedicar trabajo excesivo a mejorar un recurso con limitaciones geométricas importantes.
+
+# 30. OPTIMIZACIÓN DE FÍSICAS
+
+Prestá especial atención a las colisiones.
+
+No crees cientos de colliders innecesarios.
+
+Utilizá:
+
+- Collision Layers.
+- Collision Matrix.
+- Colliders simplificados.
+- Detección continua para el balón cuando corresponda.
+- Interpolación.
+- Configuración consistente del timestep.
+- Pooling cuando resulte útil.
+
+No utilices Mesh Colliders complejos para todos los personajes.
+
+La geometría visual y las hitboxes deben mantenerse independientes.
+
+Todos los futbolistas deben tener colisiones coherentes y equilibradas.
+
+# 31. GITHUB Y DESCARGA LOCAL — OBLIGATORIO
+
+El director del proyecto no quiere seguir evaluando el videojuego exclusivamente dentro de tu entorno web.
+
+Necesita descargarlo, instalarlo y probar su rendimiento real en su computadora.
+
+Por tanto, debés preparar la entrega para GitHub.
+
+### Repositorio
+
+Inspeccioná la configuración Git actual.
+
+Utilizá un repositorio privado de GitHub.
+
+Si existe un repositorio remoto correctamente configurado, verificá que sea el correcto antes de subir cambios.
+
+Si todavía no existe, creá o prepará uno privado cuando tengas acceso autorizado.
+
+No conviertas un repositorio en público.
+
+No hagas force push.
+
+No sobrescribas la historia del repositorio.
+
+### Contenido que debe estar disponible
+
+- Código fuente del juego.
+- Escenas.
+- Prefabs.
+- Materiales.
+- Texturas propias.
+- Recursos externos con licencias compatibles.
+- Configuración del proyecto.
+- Archivos de configuración.
+- Documentación.
+- Archivos Meta de Unity.
+- Archivos necesarios para reconstruir el proyecto.
+
+Utilizá Git LFS si los recursos grandes lo justifican.
+
+### Archivos que NO deben subirse innecesariamente
+
+- Library.
+- Temp.
+- Obj.
+- Logs.
+- Builds temporales.
+- Carpetas temporales de IDE.
+- Cachés.
+- Archivos personales.
+- Credenciales.
+- Tokens.
+
+### Recursos PSO
+
+No subas a un servicio de terceros los archivos originales o extraídos de PSO sin comprobar que el acuerdo también permite almacenarlos en ese repositorio remoto.
+
+Los recursos que todavía no puedan subirse deben mantenerse organizados localmente y tener instrucciones claras de incorporación.
+
+No subas una build completa de PSO.
+
+### Build Windows
+
+Generá un ejecutable independiente para Windows x86-64.
+
+Debe encontrarse disponible para que el propietario pueda descargarlo.
+
+Podés distribuirlo mediante un GitHub Release privado o un paquete de entrega asociado al repositorio.
+
+No es suficiente con publicar únicamente el código fuente.
+
+### Entrega
+
+Necesito:
+
+- URL del repositorio.
+- Rama utilizada.
+- Último commit.
+- Versión.
+- Instrucciones de descarga.
+- Instrucciones de apertura.
+- Build descargable.
+- Configuración de Unity necesaria, si corresponde.
+
+Si no tenés permisos o credenciales para subir a GitHub, no inventes que lo hiciste.
+
+Dejá el commit local preparado y explicá el bloqueo exacto.
+
+# 32. MEDICIÓN DE RENDIMIENTO LOCAL
+
+El rendimiento de la previsualización web no es suficiente para evaluar la calidad final.
+
+Necesitamos una prueba de escritorio.
+
+Generá:
+
+- Build Windows.
+- Configuración de calidad.
+- Herramientas de medición.
+- Registro de FPS.
+- Métricas de memoria.
+- CPU frame time.
+- GPU frame time.
+- Draw calls.
+- Triángulos.
+- Tiempo de físicas.
+
+El propietario probará el ejecutable en su PC:
+
+- Ryzen 5 5600G.
+- RTX 3060 Ti.
+- 16 GB RAM.
+
+El objetivo inicial es una experiencia estable a 1080p, 60 FPS, con calidad Alta.
+
+No declares alcanzado el objetivo hasta disponer de mediciones reales.
+
+# 33. CRITERIOS DE ACEPTACIÓN
+
+La entrega debe superar estos puntos:
+
+| Sistema | Resultado exigido |
+|---|---|
+| Futbolista | Modelo y anatomía mejorados |
+| Animaciones | Específicas para cada acción |
+| Césped | Material y geometría detallados |
+| Estadio | Más realista y menos repetitivo |
+| Iluminación | Mejorada y optimizada |
+| Red | Bloquea balón y jugadores |
+| Postes | Colliders funcionales |
+| Jugadores | No se atraviesan |
+| Balón | Física estable |
+| Tiro | Carga roja |
+| Control orientado | Carga azul |
+| Elevación | Carga naranja |
+| Barra de carga | Siempre visible |
+| Stamina | Centrada abajo y amarilla |
+| Marcador | Arriba a la izquierda |
+| Reglas | Goles y reinicios correctos |
+| Tarjetas | Amarilla, doble amarilla y roja |
+| Faltas | Sistema funcional |
+| Cámara | FOV y distancia configurables |
+| Personalización | Sin ventajas competitivas |
+| Menú | Funcional |
+| Entrenamiento | Funcional |
+| Otros modos | Navegables y funcionales según alcance |
+| Ajustes | Guardado persistente |
+| Rendimiento | Medido |
+| GitHub | Proyecto privado organizado |
+| Build | Windows descargable |
+
+# 34. AUDITORÍA FINAL
+
+Antes de entregar, realizá una revisión preventiva completa.
+
+Buscá:
+
+- Errores de compilación.
+- Excepciones.
+- Referencias nulas.
+- Missing Scripts.
+- Problemas de integración.
+- Colisiones ausentes.
+- Colliders duplicados.
+- Física inestable.
+- Errores de animación.
+- Fugas de memoria.
+- Problemas de rendimiento.
+- Fallos de escenas.
+- Problemas del HUD.
+- Fallos en reinicios.
+- Errores en el guardado.
+- Problemas de Git.
+
+No ocultes errores.
+
+No desactives funcionalidades para que parezca que funciona.
+
+No marques tareas como terminadas sin comprobarlas.
+
+# 35. INFORME FINAL
+
+Entregá un informe que contenga:
+
+1. Resumen de cambios.
+2. Problemas originales identificados.
+3. Problemas corregidos.
+4. Nueva calidad de personajes.
+5. Nuevo sistema de césped.
+6. Mejoras del estadio.
+7. Nuevos shaders y materiales.
+8. Mejoras de iluminación.
+9. Colisiones de red y arco.
+10. Sistema de colisiones entre jugadores.
+11. Mecánicas de los tres botones.
+12. Nuevas animaciones.
+13. Reglas de fútbol implementadas.
+14. Faltas y tarjetas.
+15. Nuevos modos.
+16. Menú principal.
+17. Ajustes.
+18. Rendimiento medido.
+19. Pruebas realizadas.
+20. Problemas pendientes.
+21. URL de GitHub.
+22. Ubicación de la build.
+23. Instrucciones exactas para probar.
+
+Incluí capturas del juego real, no renders conceptuales.
+
+# 36. INSTRUCCIÓN FINAL DEL DIRECTOR
+
+No quiero que dediques el trabajo a decorar una versión que todavía tiene problemas fundamentales.
+
+Tampoco quiero que sacrifiques la calidad gráfica por falta de planificación.
+
+PANENKA 90 debe empezar a convertirse en un videojuego comercial real.
+
+La calidad visual tiene que ser muy superior a la versión actual.
+
+La física tiene que ser consistente.
+
+Los futbolistas no pueden atravesarse.
+
+La red debe detener el balón.
+
+Los goles deben seguir reglas.
+
+Los disparos deben tener animaciones.
+
+Los tres clicks deben sentirse completamente diferentes.
+
+La velocidad debe ser igual para todos.
+
+La cámara debe poder configurarse.
+
+El menú tiene que existir.
+
+Los modos deben estar organizados.
+
+El juego debe estar disponible para descargar y probar localmente.
+
+No quiero diez funcionalidades a medio terminar presentadas como un videojuego completo.
+
+Quiero sistemas integrados, probados y documentados.
+
+**Priorizá los fundamentos, pero desarrollá la experiencia completa de manera progresiva dentro de esta versión.**
+
+Cuando una tarea sea demasiado grande, dividila internamente en implementaciones verificables, sin abandonar la calidad.
+
+No esperes nuevas instrucciones para solucionar problemas evidentes.
+
+No pidas al propietario que programe.
+
+Tomá decisiones técnicas razonables y explicá las decisiones importantes.
+
+**EL OBJETIVO ES TRANSFORMAR LA VERSIÓN ACTUAL EN PANENKA 90 V2: UN VIDEOJUEGO DE FÚTBOL 3D REALISTA, COMPETITIVO, FÍSICAMENTE CONSISTENTE, OPTIMIZADO Y DESCARGABLE.**

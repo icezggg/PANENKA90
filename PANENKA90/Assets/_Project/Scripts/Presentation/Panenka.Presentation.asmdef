@@ -7,7 +7,8 @@
     "Panenka.Ball",
     "Panenka.Match",
     "Panenka.Animation",
-    "Panenka.GameModes"
+    "Panenka.GameModes",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

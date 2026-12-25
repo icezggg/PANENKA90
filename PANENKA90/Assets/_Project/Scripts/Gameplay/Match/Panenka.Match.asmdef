@@ -4,7 +4,8 @@
   "references": [
     "Panenka.Core",
     "Panenka.Player",
-    "Panenka.Ball"
+    "Panenka.Ball",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
