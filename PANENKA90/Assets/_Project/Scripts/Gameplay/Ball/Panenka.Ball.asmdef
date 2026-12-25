@@ -1,0 +1,16 @@
+{
+  "name": "Panenka.Ball",
+  "rootNamespace": "Panenka90.Ball",
+  "references": [
+    "Panenka.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

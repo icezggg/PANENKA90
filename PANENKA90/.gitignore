@@ -1,0 +1,62 @@
+# PANENKA 90 — Unity .gitignore
+# Mantener fuera de Git cualquier carpeta temporal, build local o extracción bruta de PSO.
+
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Archivos de IDE / soluciones generadas
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Metadatos de paquetes y cache local
+/Assets/AssetStoreTools*
+/Assets/StreamingAssets/aa.meta
+/Assets/StreamingAssets/aa/*
+
+# Extracciones originales de terceros (NUNCA versionar builds ni dumps crudos de PSO)
+/_PSO_RawExtraction/
+/_ExternalDownloads/
+*.pak
+*.exe
+*.dll.bak
+
+# Builds y reportes temporales
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+sysinfo.txt
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos sensibles locales
+.env
+.env.local
+*.key
+*.pem

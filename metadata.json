@@ -1,0 +1,6 @@
+{
+  "name": "PANENKA 90 — Fundación Técnica",
+  "description": "Base técnica del proyecto Unity PANENKA 90, auditoría de entorno y PSO, escena interactiva SCN_AssetValidation, arquitectura modular y documentación oficial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

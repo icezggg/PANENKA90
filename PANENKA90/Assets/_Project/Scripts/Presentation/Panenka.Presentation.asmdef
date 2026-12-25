@@ -1,0 +1,21 @@
+{
+  "name": "Panenka.Presentation",
+  "rootNamespace": "Panenka90.Presentation",
+  "references": [
+    "Panenka.Core",
+    "Panenka.Player",
+    "Panenka.Ball",
+    "Panenka.Match",
+    "Panenka.Animation",
+    "Panenka.GameModes"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Panenka.Multiplayer",
+  "rootNamespace": "Panenka90.Multiplayer",
+  "references": [
+    "Panenka.Core",
+    "Panenka.Match",
+    "Panenka.Infrastructure"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

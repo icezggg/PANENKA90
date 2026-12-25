@@ -1,0 +1,16 @@
+{
+  "name": "Panenka.Animation",
+  "rootNamespace": "Panenka90.Animation",
+  "references": [
+    "Panenka.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
